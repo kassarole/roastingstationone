@@ -620,13 +620,12 @@ def api_upload(request):
     )
 
 
-@require_http_methods(["GET"])
-@api_token_required
 def api_roast_lookup(request, alog_uuid):
-    roast = Roast.objects.filter(alog_uuid=alog_uuid).first()
-    if roast is None:
-        return JsonResponse({"error": "Not found"}, status=404)
-    return JsonResponse(_serialize_roast(request, roast))
+    """Look up a roast by its Artisan alog UUID and redirect to its page."""
+    roast = get_object_or_404(Roast, alog_uuid=alog_uuid)
+    
+    # redirect() will issue a 302 Found by default
+    return redirect(roast)
 
 
 # --- Operator-based Directory & Profiles ---
