@@ -29,6 +29,7 @@ from django.views.decorators.csrf import csrf_exempt
 from django.core.paginator import Paginator
 from django.template.loader import render_to_string
 from django.urls import reverse
+from django.contrib.auth.views import redirect_to_login
 from django.utils import timezone
 
 
@@ -242,8 +243,15 @@ def upload(request):
 
 def roast_detail(request, uuid):
     roast = get_object_or_404(Roast, uuid=uuid)
+    
+    # If they can't view it, handle it gracefully
     if not roast.can_view(request.user):
-        return redirect(f"/login/?next={request.path}")
+        if not request.user.is_authenticated:
+            # Redirect to login, preserving the full path (including query params)
+            return redirect_to_login(request.get_full_path())
+        
+        # Logged in, but still not allowed (e.g., someone else's private roast)
+        raise PermissionDenied("You do not have permission to view this roast.")
 
     chart_payload = {
         "timex": roast.timex,
