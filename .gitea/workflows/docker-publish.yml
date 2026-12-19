@@ -10,7 +10,7 @@ jobs:
   docker:
     runs-on: linux-amd64
     env:
-      IMAGE: git.pumpingstationone.org/kass/roastingstationone:latest
+      IMAGE: git.pumpingstationone.org/ps1-fauxkassarole/roastingstationone:latest
       STORAGE_DRIVER: vfs
       BUILDAH_ISOLATION: chroot
     steps:
