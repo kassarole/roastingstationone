@@ -10,7 +10,7 @@ jobs:
   docker:
     runs-on: linux-amd64
     env:
-      IMAGE: git.girlfailu.re/kass/roastingstationone:latest
+      IMAGE: git.pumpingstationone.org/kass/roastingstationone:latest
       STORAGE_DRIVER: vfs
       BUILDAH_ISOLATION: chroot
     steps:
@@ -28,5 +28,5 @@ jobs:
           REG_USER: ${{ secrets.DOCKER_USERNAME }}
           REG_TOKEN: ${{ secrets.DOCKER_TOKEN }}
         run: |
-          echo "$REG_TOKEN" | buildah login --username "$REG_USER" --password-stdin git.girlfailu.re
+          echo "$REG_TOKEN" | buildah login --username "$REG_USER" --password-stdin git.pumpingstationone.org
           buildah push "$IMAGE"
